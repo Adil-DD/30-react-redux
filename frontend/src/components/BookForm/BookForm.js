@@ -1,15 +1,24 @@
 import {useState} from 'react';
+// import {useDispath} from 'react-redux'
+import { useDispatch } from 'react-redux';
+import { addBook } from '../../redux/books/actionCreators';
 import './BookForm.css';
 
 const BookForm = () =>{
     const [title, setTitle] = useState('')
     const [author, setAuthor] = useState('')
+    const dispath = useDispatch()
 
     const heandleSubmit = (e) => {
         e.preventDefault()
 
         if(title && author){
-            console.log(title,author)
+            const book = {
+                title: title,
+                author: author, 
+            }
+            console.log(addBook(book))
+            dispath(addBook(book))
             setTitle('')
             setAuthor('')
         }
