@@ -2,12 +2,24 @@ import {useState} from 'react';
 import { useDispatch } from 'react-redux';
 import { v4 as uuidv4 } from 'uuid';
 import { addBook } from '../../redux/books/actionCreators';
+import bookData from '../../data/books.json'
 import './BookForm.css';
 
 const BookForm = () =>{
     const [title, setTitle] = useState('')
     const [author, setAuthor] = useState('')
     const dispath = useDispatch()
+
+    const heandleAddRandomBook = () =>{
+        const randomIndex = Math.floor(Math.random() * bookData.length)
+        const randomBook = bookData[randomIndex]
+
+        const randomBookWithID = {
+            ...randomBook,
+            id: uuidv4()
+        }
+        dispath(addBook(randomBookWithID))
+    }
 
     const heandleSubmit = (e) => {
         e.preventDefault()
@@ -38,6 +50,7 @@ const BookForm = () =>{
                     <input type="text" id="author" value={author} onChange={(e) => setAuthor(e.target.value)}/>
                 </div>
                 <button type="submit">Add Book</button>
+                <button tupe="button" onClick={heandleAddRandomBook}>Add Random</button>
             </form>
         </div>
     )
