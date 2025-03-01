@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import { useDispatch } from 'react-redux';
-import { v4 as uuidv4 } from 'uuid';
 import { addBook } from '../../redux/books/actionCreators';
+import createBookWithID from '../../utils/createBookWithID'
 import bookData from '../../data/books.json'
 import './BookForm.css';
 
@@ -13,27 +13,14 @@ const BookForm = () =>{
     const heandleAddRandomBook = () =>{
         const randomIndex = Math.floor(Math.random() * bookData.length)
         const randomBook = bookData[randomIndex]
-
-        const randomBookWithID = {
-            ...randomBook,
-            id: uuidv4(),
-            isFavorite: false,
-        }
-        dispath(addBook(randomBookWithID))
+        dispath(addBook(createBookWithID(randomBook)))
     }
 
     const heandleSubmit = (e) => {
         e.preventDefault()
 
         if(title && author){
-            const book = {
-                title: title,
-                author: author, 
-                id: uuidv4(),
-                isFavorite: false,
-            }
-            console.log(addBook(book))
-            dispath(addBook(book))
+            dispath(addBook(createBookWithID({title, author})))
             setTitle('')
             setAuthor('')
         }
