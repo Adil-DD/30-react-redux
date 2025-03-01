@@ -16,7 +16,8 @@ const BookForm = () =>{
 
         const randomBookWithID = {
             ...randomBook,
-            id: uuidv4()
+            id: uuidv4(),
+            isFavorite: false,
         }
         dispath(addBook(randomBookWithID))
     }
@@ -29,6 +30,7 @@ const BookForm = () =>{
                 title: title,
                 author: author, 
                 id: uuidv4(),
+                isFavorite: false,
             }
             console.log(addBook(book))
             dispath(addBook(book))
