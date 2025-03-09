@@ -1,13 +1,14 @@
 import { useSelector, useDispatch } from "react-redux";
 import { BsBookmarkStarFill, BsBookmarkStar } from "react-icons/bs";
 import { deleteBook, toggleFavorite } from "../../redux/books/actionCreators";
-import { selectTitleFilter, selectAuthorFilter} from "../../redux/slices/filterSlice";
+import { selectTitleFilter, selectAuthorFilter, selectOnlyFavorite} from "../../redux/slices/filterSlice";
 import "./BookList.css";
 
 const BookList = () => {
   const books = useSelector((state) => state.books);
   const titleFilter = useSelector(selectTitleFilter);
-  const authorFilter = useSelector(selectAuthorFilter)
+  const authorFilter = useSelector(selectAuthorFilter);
+  const onlyFavoriteFilter = useSelector(selectOnlyFavorite);
   const dispath = useDispatch();
 
   const handleDeletBook = (id) => {
@@ -25,7 +26,8 @@ const BookList = () => {
     const machesAuthor = book.author
       .toLowerCase()
       .includes(authorFilter.toLowerCase());
-    return machesTitle && machesAuthor
+    const machesFavorite = onlyFavoriteFilter ? book.isFavorite : true;
+    return machesTitle && machesAuthor && machesFavorite;
   });
 
   return (
