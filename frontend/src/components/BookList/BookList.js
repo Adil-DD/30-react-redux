@@ -1,11 +1,15 @@
 import { useSelector, useDispatch } from "react-redux";
 import { BsBookmarkStarFill, BsBookmarkStar } from "react-icons/bs";
-import { deleteBook, toggleFavorite } from "../../redux/books/actionCreators";
-import { selectTitleFilter, selectAuthorFilter, selectOnlyFavorite} from "../../redux/slices/filterSlice";
+import { deleteBook, toggleFavorite, selectBooks} from "../../redux/slices/booksSlice";
+import {
+  selectTitleFilter,
+  selectAuthorFilter,
+  selectOnlyFavorite,
+} from "../../redux/slices/filterSlice";
 import "./BookList.css";
 
 const BookList = () => {
-  const books = useSelector((state) => state.books);
+  const books = useSelector(selectBooks);
   const titleFilter = useSelector(selectTitleFilter);
   const authorFilter = useSelector(selectAuthorFilter);
   const onlyFavoriteFilter = useSelector(selectOnlyFavorite);
@@ -31,21 +35,21 @@ const BookList = () => {
   });
 
   const highlightMatch = (text, filter) => {
-    if (!filter) return text
-    
-    const regex = new RegExp(`(${filter})`,'gi')
-    
+    if (!filter) return text;
+
+    const regex = new RegExp(`(${filter})`, "gi");
+
     return text.split(regex).map((substring, i) => {
-      if (substring.toLowerCase() == filter.toLowerCase()){
+      if (substring.toLowerCase() == filter.toLowerCase()) {
         return (
           <span key={i} className="highlight">
             {substring}
           </span>
-        )
+        );
       }
-      return substring
-    })
-  }
+      return substring;
+    });
+  };
 
   return (
     <div className="app-block book-list">
@@ -58,7 +62,7 @@ const BookList = () => {
             return (
               <li key={book.id}>
                 <div className="book-info">
-                  {++i}. {highlightMatch(book.title, titleFilter)} by{' '}
+                  {++i}. {highlightMatch(book.title, titleFilter)} by{" "}
                   <strong>{highlightMatch(book.author, authorFilter)}</strong>
                 </div>
                 <div className="book-actions">
