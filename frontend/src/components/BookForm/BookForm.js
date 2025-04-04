@@ -14,14 +14,14 @@ const BookForm = () => {
   const heandleAddRandomBook = () => {
     const randomIndex = Math.floor(Math.random() * bookData.length);
     const randomBook = bookData[randomIndex];
-    dispath(addBook(createBookWithID(randomBook)));
+    dispath(addBook(createBookWithID(randomBook, 'random')));
   };
 
   const heandleSubmit = (e) => {
     e.preventDefault();
 
     if (title && author) {
-      dispath(addBook(createBookWithID({ title, author })));
+      dispath(addBook(createBookWithID({ title, author }, 'manual')));
       setTitle("");
       setAuthor("");
     }
@@ -31,7 +31,7 @@ const BookForm = () => {
     try {
       const res = await axios.get('http://localhost:4000/random-book')
       if (res?.data?.title && res?.data?.author) {
-        dispath(addBook(createBookWithID(res.data)))
+        dispath(addBook(createBookWithID(res.data,'API')))
       }
     } catch (error) {
       console.log('Error fetching random book', error)
