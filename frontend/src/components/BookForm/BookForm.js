@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import axios from "axios"
-import { addBook } from "../../redux/slices/booksSlice";
+import { addBook, thunkFunction } from "../../redux/slices/booksSlice";
 import createBookWithID from "../../utils/createBookWithID";
 import bookData from "../../data/books.json";
 import "./BookForm.css";
@@ -27,16 +26,9 @@ const BookForm = () => {
     }
   };
 
-  const heandleAddRandomBookViaAPI = async () => {
-    try {
-      const res = await axios.get('http://localhost:4000/random-book')
-      if (res?.data?.title && res?.data?.author) {
-        dispath(addBook(createBookWithID(res.data,'API')))
-      }
-    } catch (error) {
-      console.log('Error fetching random book', error)
-    }
 
+  const heandleAddRandomBookViaAPI =  () => {
+    dispath(thunkFunction)
   }
 
   return (

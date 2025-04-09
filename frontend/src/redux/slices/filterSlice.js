@@ -35,7 +35,6 @@ const filterSlice = createSlice({
     }
 });
 
-console.log(filterSlice.reducer )
 
 export  const {setTitleFilter, setAuthorFilter, setOnlyFavoriteFilter, resetFilters} = filterSlice.actions
 
