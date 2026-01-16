@@ -1,0 +1,67 @@
+
+.custom-survey-card {
+  max-width: 500px !important;
+  width: 100% !important;
+  background-color: #f5f7fa !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.custom-next-button {
+  /* background-color: #f97316 !important; */
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 8px 16px !important;
+  font-size: 1rem !important;
+}
+.custom-next-button:hover {
+  opacity: 0.9 !important;
+}
+
+.custom-textarea {
+  width: 100% !important;
+  height: 80px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 4px !important;
+  padding: 8px !important;
+}
+
+.custom-survey-card .fb-text-heading {
+  color: #1f2937 !important;
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+}
+
+.custom-survey-card button[type="button"] {
+  background: none !important;
+  border: none !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+.custom-survey-card button[type="button"]:hover {
+  background-color: #e5e7eb !important;
+}
+.custom-survey-card button[type="button"] svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke: #4b5563 !important;
+  stroke-width: 1.5 !important;
+}
+
+.custom-button-container {
+  display: flex !important;
+  justify-content: center !important; 
+  align-items: center !important; 
+  width: 100% !important;
+  padding: 1rem 1.5rem !important; 
+}
+
+.custom-survey-card .fb-space-y-4 {
+  display: none !important;
+}

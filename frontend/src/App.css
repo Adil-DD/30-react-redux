@@ -45,13 +45,76 @@
 
 @media (max-width: 1024px) {
   .app-main {
-      width: 100%;
-      flex-direction: column;
+    width: 100%;
+    flex-direction: column;
   }
 
   .app-left-column,
   .app-right-column {
-      flex-basis: 100%;
-      align-self: unset;
+    flex-basis: 100%;
+    align-self: unset;
   }
+}
+
+.survey-iframe-container {
+  position: relative;
+  height: 80dvh;
+  overflow: auto;
+  border: 2px solid #e0e0e0; /* Изменили цвет рамки на светло-серый */
+  border-radius: 10px; /* Увеличим скругление углов */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Усиленная тень */
+  background-color: #ffffff; /* Белый фон контейнера вместо красного */
+}
+
+.survey-iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: transparent; /* Уберите красный фон из iframe */
+   background-color: #924b4b;
+}
+
+.survey-close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  padding: 8px 15px; /* Увеличим размер кнопки */
+  background-color: #4a90e2; /* Изменим цвет кнопки на синий */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px; /* Увеличим шрифт */
+}
+
+.survey-close-button:hover {
+  background-color: #357abd; /* Более тёмный синий при наведении */
+}
+
+.survey-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.survey-section h1 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.survey-section button {
+  padding: 10px 20px;
+  background-color: #038178;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.survey-section button:hover {
+  background-color: #026b63;
 }
